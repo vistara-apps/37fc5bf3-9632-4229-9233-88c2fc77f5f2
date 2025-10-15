@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* BASE Theme - Dark blue background, Base blue accents */
+  --color-bg: hsl(220, 40%, 8%);
+  --color-fg: hsl(210, 40%, 98%);
+  --color-accent: #0052ff;
+  --color-surface: hsl(220, 35%, 12%);
+  --color-muted: hsl(215, 20%, 65%);
+  --color-success: hsl(142, 76%, 36%);
+  --color-warning: hsl(38, 92%, 50%);
+  --color-error: hsl(0, 84%, 60%);
+}
+
+@layer base {
+  * {
+    @apply border-gray-700;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-fg min-h-screen;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/40 backdrop-blur-xl border border-white/10 rounded-lg shadow-card;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-all duration-200 shadow-button;
+  }
+
+  .btn-secondary {
+    @apply border border-accent/50 text-accent px-6 py-3 rounded-lg font-medium hover:bg-accent/10 transition-all duration-200;
+  }
+
+  .lesson-card {
+    @apply glass-card p-6 hover:bg-surface/60 transition-all duration-200;
+  }
+
+  .streak-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold shadow-elevated;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
